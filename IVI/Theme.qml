@@ -9,4 +9,8 @@ QtObject {
     readonly property color colorText: "#FFF3EC"
     readonly property color colorTextMuted: "#B9A3BE"
     readonly property color colorDivider: "#3A2840"
+
+    readonly property int spacing: 18
+    readonly property int margin: 18
+    readonly property int radius: 20
 }

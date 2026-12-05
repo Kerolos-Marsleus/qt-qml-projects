@@ -18,6 +18,43 @@ Window {
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.margins: 18
+        anchors.margins: Theme.margin
+    }
+
+    RowLayout {
+        id: content
+        anchors.top: topBar.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.margins: Theme.margin
+        spacing: Theme.spacing
+
+        // map
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.preferredWidth: 2
+            radius: Theme.radius
+            color: Theme.colorSurface
+        }
+
+        // player
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.preferredWidth: 1
+            radius: Theme.radius
+            color: Theme.colorSurface
+        }
+
+        // HVAC
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.preferredWidth: 1
+            radius: Theme.radius
+            color: Theme.colorSurface
+        }
     }
 }
