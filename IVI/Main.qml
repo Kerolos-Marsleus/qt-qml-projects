@@ -9,15 +9,8 @@ Window {
     title: qsTr("Sunset HMI")
 
     // ── Sunset drive theme ─────────────────────
-    readonly property color colorBackground: "#170E1C"
-    readonly property color colorSurface: "#251829"
-    readonly property color colorAccent: "#FF7A59"
-    readonly property color colorAccent2: "#FFC857"
-    readonly property color colorText: "#FFF3EC"
-    readonly property color colorTextMuted: "#B9A3BE"
-    readonly property color colorDivider: "#3A2840"
 
-    color: colorBackground
+    color: Theme.colorBackground
     // top paaarrr
 
     Rectangle {
@@ -28,7 +21,7 @@ Window {
         anchors.margins: 18
         height: 60
         radius: 20
-        color: root.colorSurface
+        color: Theme.colorSurface
 
         RowLayout {
             anchors.left: parent.left             // stick to the bar's left edge
@@ -53,7 +46,7 @@ Window {
             }
             Text {
                 text: qsTr("60")
-                color: root.colorTextMuted
+                color: Theme.colorTextMuted
                 font.pixelSize: 16
             }
         }
@@ -62,7 +55,7 @@ Window {
             id: clock
             anchors.centerIn: parent              // exact middle of the bar, always
             text: Qt.formatTime(new Date(), "h:mm:ss AP")
-            color: root.colorText
+            color: Theme.colorText
             font.pixelSize: 28
             font.bold: true
 
@@ -87,7 +80,7 @@ Window {
             }
             Text {
                 text: qsTr("Driver")
-                color: root.colorText
+                color: Theme.colorText
                 font.pixelSize: 16
             }
             Image {

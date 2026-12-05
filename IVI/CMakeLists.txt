@@ -4,6 +4,9 @@ project(IVI VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+set_source_files_properties(Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+
+
 find_package(Qt6 REQUIRED COMPONENTS Quick)
 
 qt_standard_project_setup(REQUIRES 6.10)
@@ -21,6 +24,7 @@ qt_add_qml_module(appIVI
     URI IVI
     QML_FILES
         Main.qml
+        Theme.qml
     RESOURCES
         icons/bluetooth.svg     icons/wifi.svg          icons/volume-2.svg
         icons/user.svg          icons/chevron-down.svg  icons/chevron-right.svg
