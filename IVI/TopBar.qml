@@ -4,14 +4,14 @@ import QtQuick.Layouts
 Rectangle {
     id: topBar
     height: 60
-    radius: 20
+    radius: Theme.radius
     color: Theme.colorSurface
 
     RowLayout {
         anchors.left: parent.left             // stick to the bar's left edge
-        anchors.leftMargin: 20
+        anchors.leftMargin: Theme.margin
         anchors.verticalCenter: parent.verticalCenter   // centered up/down
-        spacing: 20
+        spacing: Theme.spacing
 
         Image {
             source: "icons/bluetooth.svg"

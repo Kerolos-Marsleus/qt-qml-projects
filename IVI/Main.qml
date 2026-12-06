@@ -31,30 +31,41 @@ Window {
         spacing: Theme.spacing
 
         // map
-        Rectangle {
+        Card {
+            title: qsTr("Map")
+            iconSource: "icons/map-pin.svg"
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.preferredWidth: 2
-            radius: Theme.radius
-            color: Theme.colorSurface
+            onHeaderClicked: console.log("open map")
         }
 
         // player
-        Rectangle {
+        Card {
+            title: qsTr("Radio")
+            iconSource: "icons/radio.svg"
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.preferredWidth: 1
-            radius: Theme.radius
-            color: Theme.colorSurface
+            onHeaderClicked: console.log("Open radio")
+
+            Text {
+                anchors.centerIn: parent
+                text: "95.3 FM"
+                color: Theme.colorText
+                font.pixelSize: 48
+                font.bold: true
+            }
         }
 
         // HVAC
-        Rectangle {
+        Card {
+            title: qsTr("HVAC")
+            iconSource: "icons/snowflake.svg"
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.preferredWidth: 1
-            radius: Theme.radius
-            color: Theme.colorSurface
+            onHeaderClicked: console.log("Open HVAC")
         }
     }
 }

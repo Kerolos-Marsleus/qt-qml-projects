@@ -26,6 +26,7 @@ qt_add_qml_module(appIVI
         Main.qml
         Theme.qml
         TopBar.qml
+        Card.qml
     RESOURCES
         icons/bluetooth.svg     icons/wifi.svg          icons/volume-2.svg
         icons/user.svg          icons/chevron-down.svg  icons/chevron-right.svg
