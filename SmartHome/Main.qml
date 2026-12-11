@@ -25,10 +25,8 @@ Window {
             Layout.fillHeight: true
             currentIndex: AppState.page           // which child to show
 
-            PlaceholderPage {
-                title: qsTr("Home")
-                iconName: "house"
-            }
+            HomePage {}
+
             PlaceholderPage {
                 title: qsTr("Lighting")
                 iconName: "lightbulb"
