@@ -52,27 +52,11 @@ Item {
                 }
             }
         }
-        Card {
+        RoomCard {
             Layout.preferredWidth: 400
-            Layout.preferredHeight: 220
-            title: "Living room"
-            iconName: "lightbulb"
-
-            DeviceTile {
-                Layout.fillWidth: true
-                name: "Ceiling light"
-                iconName: "lightbulb"
-                detail: "80%"
-                active: true
-            }
-            DeviceTile {
-                Layout.fillWidth: true
-                name: "TV"
-                iconName: "tv"
-                detail: "On"
-                active: false
-            }
+            Layout.preferredHeight: 400
         }
+
         Item {
             Layout.fillHeight: true
         }
