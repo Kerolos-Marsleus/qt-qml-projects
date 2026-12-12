@@ -40,12 +40,14 @@ Rectangle {
             Layout.fillWidth: true
             spacing: 2
             Text {
+                Layout.fillWidth: true
                 text: tile.name
                 color: Theme.text
                 font.pixelSize: Theme.fontBody
                 font.bold: true
             }
             Text {
+                Layout.fillWidth: true
                 text: tile.active ? tile.detail : "Off"
                 color: Theme.textMuted
                 font.pixelSize: Theme.fontSmall
