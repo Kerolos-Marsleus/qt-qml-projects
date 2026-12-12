@@ -56,7 +56,12 @@ Item {
             Layout.preferredWidth: 400
             Layout.preferredHeight: 400
         }
-
+        SegmentedControl {
+            Layout.preferredWidth: 360
+            options: ["Cool", "Heat", "Auto", "Off"]
+            current: AppState.climateMode
+            onPicked: value => AppState.climateMode = value
+        }
         Item {
             Layout.fillHeight: true
         }

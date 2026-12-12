@@ -34,7 +34,6 @@ QtObject {
         ListElement { name: "Speaker";    icon: "speaker";   active: true;  level: 35; unit: "" }
     }
 
-    // Scenes change several devices at once
     function applyScene(name) {
         scene = name
         if (name === "Movie") {
