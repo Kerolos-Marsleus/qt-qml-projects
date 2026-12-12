@@ -11,6 +11,20 @@ Window {
     title: qsTr("Smart Home")
     color: Theme.background
 
+    // Fades the app's accent color when the scene changes
+    Item {
+        id: accentAnimator
+        property color target: Theme.sceneColor(AppState.scene)
+        property color value: target
+
+        Behavior on value {
+            ColorAnimation {
+                duration: 600
+            }
+        }
+
+        onValueChanged: Theme.accent = value
+    }
     RowLayout {
         anchors.fill: parent
         spacing: 0

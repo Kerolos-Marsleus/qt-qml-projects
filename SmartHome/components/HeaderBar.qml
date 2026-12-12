@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-
+import SmartHome
 RowLayout {
     id: header
     property date now: new Date()
