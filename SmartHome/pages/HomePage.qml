@@ -52,15 +52,21 @@ Item {
                 }
             }
         }
-        RoomCard {
-            Layout.preferredWidth: 400
-            Layout.preferredHeight: 400
-        }
-        SegmentedControl {
-            Layout.preferredWidth: 360
-            options: ["Cool", "Heat", "Auto", "Off"]
-            current: AppState.climateMode
-            onPicked: value => AppState.climateMode = value
+        RowLayout {
+            IconButton {
+                iconName: "minus"
+                onClicked: AppState.setTarget(AppState.targetTemp - 0.5)
+            }
+            ThermostatDial {
+                from: AppState.minTemp
+                to: AppState.maxTemp
+                value: AppState.targetTemp
+                current: AppState.currentTemp
+            }
+            IconButton {
+                iconName: "plus"
+                onClicked: AppState.setTarget(AppState.targetTemp + 0.5)
+            }
         }
         Item {
             Layout.fillHeight: true
