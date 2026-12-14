@@ -52,21 +52,13 @@ Item {
                 }
             }
         }
-        RowLayout {
-            IconButton {
-                iconName: "minus"
-                onClicked: AppState.setTarget(AppState.targetTemp - 0.5)
-            }
-            ThermostatDial {
-                from: AppState.minTemp
-                to: AppState.maxTemp
-                value: AppState.targetTemp
-                current: AppState.currentTemp
-            }
-            IconButton {
-                iconName: "plus"
-                onClicked: AppState.setTarget(AppState.targetTemp + 0.5)
-            }
+        ClimateCard {
+            Layout.preferredWidth: 400
+            Layout.preferredHeight: 450
+        }
+        SecurityCard {
+            Layout.preferredWidth: 400
+            Layout.preferredHeight: 160
         }
         Item {
             Layout.fillHeight: true

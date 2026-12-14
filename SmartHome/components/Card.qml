@@ -6,7 +6,9 @@ Rectangle {
     id: card
     property string title
     property string iconName
-    default property alias content: body.data     // children go into the body
+    property string badge
+    property color badgeColor: Theme.success
+    default property alias content: body.data
 
     color: Theme.surface
     radius: Theme.radius
@@ -32,6 +34,22 @@ Rectangle {
                 font.pixelSize: Theme.fontTitle
                 font.bold: true
                 Layout.fillWidth: true
+            }
+            Rectangle {                                  // the badge
+                visible: card.badge !== ""
+                implicitWidth: badgeText.implicitWidth + 20
+                implicitHeight: 24
+                radius: height / 2
+                color: Qt.alpha(card.badgeColor, 0.15)
+
+                Text {
+                    id: badgeText
+                    anchors.centerIn: parent
+                    text: card.badge
+                    color: card.badgeColor
+                    font.pixelSize: Theme.fontSmall
+                    font.bold: true
+                }
             }
         }
 

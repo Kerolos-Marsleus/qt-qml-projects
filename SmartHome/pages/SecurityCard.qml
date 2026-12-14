@@ -1,6 +1,19 @@
 import QtQuick
+import QtQuick.Layouts
+import SmartHome
 
-// Security card: camera placeholder, armed badge, door lock switch.
-// TODO: build this yourself.
-Item {
+Card {
+    title: "Security"
+    iconName: "shield"
+    badge: AppState.armed ? "Armed" : "Disarmed"
+    badgeColor: AppState.armed ? Theme.success : Theme.warning
+
+    DeviceTile {
+        Layout.fillWidth: true
+        name: "Front door"
+        iconName: AppState.doorLocked ? "lock" : "lock-open"
+        active: AppState.doorLocked
+        detail: "Locked"
+        onToggleRequested: on => AppState.doorLocked = on
+    }
 }
