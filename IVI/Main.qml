@@ -41,21 +41,11 @@ Window {
         }
 
         // player
-        Card {
-            title: qsTr("Radio")
-            iconSource: "icons/radio.svg"
+        MediaCard {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.preferredWidth: 1
             onHeaderClicked: console.log("Open radio")
-
-            Text {
-                anchors.centerIn: parent
-                text: "95.3 FM"
-                color: Theme.colorText
-                font.pixelSize: 48
-                font.bold: true
-            }
         }
 
         // HVAC

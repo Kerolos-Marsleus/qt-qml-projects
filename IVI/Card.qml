@@ -7,7 +7,7 @@ Rectangle {
     property string title
     property url iconSource
     default property alias content: body.data
-    signal headerClicked
+    signal headerClicked()
 
     radius: Theme.radius
     color: Theme.colorSurface
