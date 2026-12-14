@@ -1,6 +1,14 @@
 import QtQuick
+import QtQuick.Layouts
+import SmartHome
 
-// Energy card: today's kWh and the 7-day chart.
-// TODO: build this yourself.
-Item {
+Card {
+    title: "Energy"
+    iconName: "zap"
+
+    BarChart {
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+        values: AppState.energyWeek
+    }
 }
