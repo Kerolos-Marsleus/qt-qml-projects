@@ -48,6 +48,7 @@ qt_add_qml_module(appSmartHome
         pages/PlaceholderPage.qml
     RESOURCES
         fonts/lucide.ttf
+        SOURCES backend/climatecontroller.h backend/climatecontroller.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
