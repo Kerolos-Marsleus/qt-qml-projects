@@ -12,17 +12,17 @@ Card {
 
         IconButton {
             iconName: "minus"
-            onClicked: AppState.setTarget(AppState.targetTemp - 0.5)
+            onClicked: Home.climate.setTarget(Home.climate.targetTemp - 0.5)
         }
         ThermostatDial {
-            from: AppState.minTemp
-            to: AppState.maxTemp
-            value: AppState.targetTemp
+            from: Home.climate.minTemp
+            to: Home.climate.maxTemp
+            value: Home.climate.targetTemp
             current: AppState.currentTemp
         }
         IconButton {
             iconName: "plus"
-            onClicked: AppState.setTarget(AppState.targetTemp + 0.5)
+            onClicked: Home.climate.setTarget(Home.climate.targetTemp + 0.5)
         }
     }
     SegmentedControl {
@@ -30,7 +30,6 @@ Card {
         options: ["Cool", "Heat", "Auto", "Off"]
         current: AppState.climateMode
         onPicked: value => AppState.climateMode = value
-
     }
     RowLayout {
         Layout.fillWidth: true

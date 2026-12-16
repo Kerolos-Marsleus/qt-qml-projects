@@ -11,16 +11,12 @@ QtObject {
     property string scene: "Movie"       // Morning / Away / Movie / Night
 
     // Climate
-    property real targetTemp: 24
-    property real curren// which child to showtTemp: 25.5
     property string climateMode: "Cool"  // Cool / Heat / Auto / Off
     property int humidity: 45
     property string airQuality: "Good"
 
     // thermostate
     property real currentTemp: 25.5
-    readonly property real minTemp: 16
-    readonly property real maxTemp: 30
 
     // Security
     property bool doorLocked: true
@@ -61,17 +57,6 @@ QtObject {
             level: 35
             unit: ""
         }
-    }
-
-    function setTarget(t) {
-        let value = t
-
-        if (value > maxTemp)
-            value = maxTemp
-        if (value < minTemp)
-            value = minTemp
-
-        targetTemp = value
     }
 
     function applyScene(name) {
