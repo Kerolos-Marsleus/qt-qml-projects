@@ -18,7 +18,7 @@ Card {
             from: Home.climate.minTemp
             to: Home.climate.maxTemp
             value: Home.climate.targetTemp
-            current: AppState.currentTemp
+            current: Home.climate.currentTemp
         }
         IconButton {
             iconName: "plus"

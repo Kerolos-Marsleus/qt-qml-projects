@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QQmlEngine>
 #include "climatecontroller.h"
+#include "temperaturesimulator.h"
 
 class Home : public QObject
 {
@@ -17,8 +18,8 @@ public:
 
     ClimateController* climate() const {return m_climate;}
 private:
-
     ClimateController *m_climate;
+    TemperatureSimulator *m_simulator;
 
 };
 
