@@ -7,18 +7,12 @@ Card {
     title: "Energy"
     iconName: "zap"
 
-    readonly property int todayIndex: (new Date().getDay() + 6) % 7
-    readonly property int yesterdayIndex: (todayIndex + 6) % 7
-    readonly property real today: AppState.energyWeek[todayIndex]
-    readonly property real yesterday: AppState.energyWeek[yesterdayIndex]
-    readonly property real changePercent: (today - yesterday) / yesterday * 100
-
     RowLayout {
         Layout.fillWidth: true
         spacing: 6
 
         Text {
-            text: energy.today.toFixed(1)
+            text: Home.energy.today.toFixed(1)
             color: Theme.text
             font.pixelSize: 30
             font.bold: true
@@ -34,9 +28,9 @@ Card {
             Layout.fillWidth: true
         }
         Text {
-            text: (energy.changePercent >= 0 ? "▲ " : "▼ ") + Math.abs(energy.changePercent).toFixed(0) + "%"
+            text: (Home.energy.changePercent >= 0 ? "▲ " : "▼ ") + Math.abs(Home.energy.changePercent).toFixed(0) + "%"
             color: energy.changePercent >= 0 ? Theme.warning : Theme.success
-            font.pixelSize: Theme.fontSmall
+            font.pixelSize: 0
             font.bold: true
         }
     }

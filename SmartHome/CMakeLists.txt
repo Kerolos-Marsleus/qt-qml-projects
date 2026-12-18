@@ -52,6 +52,7 @@ qt_add_qml_module(appSmartHome
         backend/home.h backend/home.cpp
         backend/temperaturesimulator.h backend/temperaturesimulator.cpp
         backend/securitycontroller.h backend/securitycontroller.cpp
+    backend/energycontroller.h backend/energycontroller.cpp
 )
 target_include_directories(appSmartHome PRIVATE backend)
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
