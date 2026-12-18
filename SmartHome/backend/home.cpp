@@ -7,6 +7,7 @@ Home::Home(QObject *parent)
     : QObject{parent}
     , m_climate{new ClimateController(kSensorPath, this)}
     , m_simulator{new TemperatureSimulator(kSensorPath, this)}
+    , m_security{new SecurityController(this)}
 {
     m_simulator->setTarget(m_climate->targetTemp());
 

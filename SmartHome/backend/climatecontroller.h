@@ -14,6 +14,7 @@ class ClimateController : public QObject
     Q_PROPERTY(double currentTemp READ currentTemp NOTIFY currentTempChanged)
     Q_PROPERTY(double minTemp READ minTemp CONSTANT)
     Q_PROPERTY(double maxTemp READ maxTemp CONSTANT)
+
 public:
     explicit ClimateController(const QString &sensorPath,QObject *parent = nullptr);
 

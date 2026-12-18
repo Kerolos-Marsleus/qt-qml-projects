@@ -18,9 +18,7 @@ QtObject {
     // thermostate
     property real currentTemp: 25.5
 
-    // Security
-    property bool doorLocked: true
-    property bool armed: doorLocked
+
 
     // Energy
     property var energyWeek: [6.8, 5.1, 8.4, 11.6, 10.2, 13.0, 14.2]
