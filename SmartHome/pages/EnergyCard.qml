@@ -29,7 +29,7 @@ Card {
         }
         Text {
             text: (Home.energy.changePercent >= 0 ? "▲ " : "▼ ") + Math.abs(Home.energy.changePercent).toFixed(0) + "%"
-            color: energy.changePercent >= 0 ? Theme.warning : Theme.success
+            color: Home.energy.changePercent >= 0 ? Theme.warning : Theme.success
             font.pixelSize: 0
             font.bold: true
         }
@@ -38,8 +38,8 @@ Card {
     BarChart {
         Layout.fillWidth: true
         Layout.fillHeight: true
-        values: AppState.energyWeek
-        labels: AppState.energyDays
-        highlightIndex: energy.todayIndex
+        values: Home.energy.week
+        labels: Home.energy.days
+        highlightIndex: Home.energy.todayIndex
     }
 }

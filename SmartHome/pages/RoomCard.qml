@@ -8,7 +8,7 @@ Card {
     iconName: "lightbulb"
 
     Repeater {
-        model: AppState.devices
+        model: Home.devices
 
         delegate: DeviceTile {
             id: row

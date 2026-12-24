@@ -18,8 +18,6 @@ QtObject {
     // thermostate
     property real currentTemp: 25.5
 
-
-
     // Energy
     property var energyWeek: [6.8, 5.1, 8.4, 11.6, 10.2, 13.0, 14.2]
     property var energyDays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -70,13 +68,11 @@ QtObject {
         } else if (name === "Away") {
             for (let i = 0; i < devices.count; ++i)
                 setDevice(i, false);
-            doorLocked = true;
         } else if (name === "Night") {
             setDevice(0, true, 10);
             setDevice(1, false);
             setDevice(2, true, 30);
             setDevice(3, false);
-            doorLocked = true;
         }
     }
 
