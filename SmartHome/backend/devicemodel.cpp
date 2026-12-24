@@ -1,5 +1,5 @@
 #include "devicemodel.h"
-
+#include <algorithm>
 
 DeviceModel::DeviceModel(QObject *parent)
     : QAbstractListModel{parent}
@@ -47,3 +47,59 @@ QHash<int, QByteArray> DeviceModel::roleNames() const
         {UnitRole,   "unit"},
         };
 }
+
+int DeviceModel::activeCount() const
+{
+    return std::count_if(m_devices.cbegin(), m_devices.cend(), [](const Device &d){ return d.active;});
+}
+
+void DeviceModel::setActive(int row, bool active)
+{
+    if(row < 0 || row >= m_devices.size()){
+        return;
+    }
+    if(m_devices[row].active == active)
+        return;
+
+    m_devices[row].active = active;
+
+    const QModelIndex idx = index(row);
+    emit dataChanged(idx, idx,{ActiveRole});
+    emit activeCountChanged();
+}
+
+void DeviceModel::setLevel(int row, int level)
+{
+    if(row < 0 || row >= m_devices.size()){
+        return;
+    }
+
+    if(m_devices[row].level < 0)
+        return;
+
+    level = std::clamp(level, 0, 100);
+    if(m_devices[row].level == level)
+        return;
+
+    m_devices[row].level = level;
+    const QModelIndex idx = index(row);
+    emit dataChanged(idx, idx,{LevelRole});
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

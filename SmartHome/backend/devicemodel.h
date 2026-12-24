@@ -8,6 +8,7 @@ class DeviceModel : public QAbstractListModel
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Created by Home")
+    Q_PROPERTY(int activeCount READ activeCount NOTIFY activeCountChanged)
 public:
     enum Role{
         NameRole = Qt::UserRole +1,
@@ -21,6 +22,13 @@ public:
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant data(const QModelIndex &index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
+
+    int activeCount() const;
+    Q_INVOKABLE void setActive(int row, bool active);
+    Q_INVOKABLE void setLevel(int row, int level);
+
+signals:
+    void activeCountChanged();
 
 private:
     struct Device{

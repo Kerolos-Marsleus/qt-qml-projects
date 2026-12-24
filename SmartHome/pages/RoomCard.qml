@@ -20,7 +20,7 @@ Card {
             iconName: row.model.icon
             active: row.model.active
             detail: row.model.level >= 0 ? row.model.level + row.model.unit : "On"
-            onToggleRequested: on => AppState.setDevice(row.index, on)
+            onToggleRequested: on => Home.devices.setActive(row.index, on)
         }
     }
 }
