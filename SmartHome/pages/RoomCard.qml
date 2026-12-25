@@ -6,6 +6,8 @@ import SmartHome
 Card {
     title: "Living room"
     iconName: "lightbulb"
+    badge: Home.devices.activeCount + " of " + Home.devices.rowCount() + " on"
+    badgeColor: Theme.accent
 
     Repeater {
         model: Home.devices
