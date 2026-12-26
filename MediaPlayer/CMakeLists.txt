@@ -33,6 +33,7 @@ qt_add_qml_module(appMediaPlayer
         Theme.qml
         DemoSongs.qml
         components/Icon.qml
+        components/IconButton.qml
     RESOURCES
         ${ASSET_FILES}
     SOURCES backend/playercontroller.h backend/playercontroller.cpp

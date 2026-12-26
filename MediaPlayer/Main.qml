@@ -13,6 +13,14 @@ ApplicationWindow {
     title: qsTr("Media Player")
 
     color: Theme.background
+    readonly property var currentSong: songs.get(shelf.currentIndex)
+
+    function formatTime(ms) {
+        const seconds = Math.floor(ms / 1000);
+        const rest = String(seconds % 60).padStart(2, "0");
+        return Math.floor(seconds / 60) + ":" + rest;
+    }
+
     DemoSongs {
         id: songs
     }
@@ -24,10 +32,32 @@ ApplicationWindow {
         anchors.fill: parent
         spacing: 0
 
-        Rectangle {
+        RowLayout {
             Layout.fillWidth: true
             Layout.preferredHeight: Theme.topBarHeight
-            color: "tomato"
+            Layout.leftMargin: Theme.margin
+            Layout.rightMargin: Theme.margin
+
+            spacing: 4
+
+            Text {
+                Layout.fillWidth: true
+                text: shelf.count + " songs"
+                color: Theme.text
+                font.family: Theme.fontFamily
+                font.weight: Font.Bold
+                font.pixelSize: Theme.fontBody
+            }
+
+            IconButton {
+                iconName: "folder"
+            }
+            IconButton {
+                iconName: "search"
+            }
+            IconButton {
+                iconName: "settings"
+            }
         }
 
         ListView {
@@ -89,21 +119,95 @@ ApplicationWindow {
             }
         }
 
-        Rectangle {
+        Slider {
+            id: seekBar
             Layout.fillWidth: true
             Layout.preferredHeight: Theme.shelfEdgeHeight
-            color: "black"
+            padding: 0
+            to: player.duration
+            value: player.position
+            onMoved: player.position = value
+
+            handle: Item {}
+            background: Rectangle {
+                color: Theme.line
+                Rectangle {
+                    width: seekBar.visualPosition * parent.width
+                    height: parent.height
+                    color: Theme.text
+                }
+            }
         }
 
-        Rectangle {
+        RowLayout {
             Layout.fillWidth: true
             Layout.preferredHeight: Theme.playerBarHeight
-            color: "gold"
+            Layout.leftMargin: Theme.margin
+            Layout.rightMargin: Theme.margin
+            spacing: Theme.spacing
 
-            Button {
-                anchors.centerIn: parent
-                text: player.playing ? "Pause" : "Play"
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                spacing: 0
+
+                Text {
+                    Layout.fillWidth: true
+                    text: window.currentSong.title
+                    elide: Text.ElideRight
+                    color: Theme.text
+                    font.family: Theme.fontDisplay
+                    font.weight: Font.Bold
+                    font.pixelSize: Theme.fontTitle
+                }
+                Text {
+                    Layout.fillWidth: true
+                    text: window.currentSong.artist
+                    elide: Text.ElideRight
+                    color: Theme.textMuted
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontBody
+                }
+            }
+
+            IconButton {
+                iconName: "skip-back"
+                solid: true
+                iconSize: 26
+                onClicked: shelf.decrementCurrentIndex()
+            }
+            AbstractButton {
+                implicitWidth: Theme.playWidth
+                implicitHeight: Theme.playHeight
                 onClicked: player.togglePlay()
+
+                background: Rectangle {
+                    radius: Theme.radius
+                    color: Theme.text
+                }
+                contentItem: Icon {
+                    name: player.playing ? "pause" : "play"
+                    solid: true
+                    size: 30
+                    color: Theme.textOnDark
+                }
+            }
+            IconButton {
+                iconName: "skip-forward"
+                solid: true
+                iconSize: 26
+                onClicked: shelf.incrementCurrentIndex()
+            }
+
+            Text {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                horizontalAlignment: Text.AlignRight
+                text: window.formatTime(player.position) + " / " + window.formatTime(player.duration)
+                color: Theme.text
+                font.family: Theme.fontFamily
+                font.weight: Font.DemiBold
+                font.pixelSize: Theme.fontBody
             }
         }
     }
