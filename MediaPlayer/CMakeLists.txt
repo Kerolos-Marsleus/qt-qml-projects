@@ -4,7 +4,7 @@ project(MediaPlayer VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS Quick Multimedia)
 
 qt_standard_project_setup(REQUIRES 6.10)
 
@@ -35,6 +35,7 @@ qt_add_qml_module(appMediaPlayer
         components/Icon.qml
     RESOURCES
         ${ASSET_FILES}
+    SOURCES backend/playercontroller.h backend/playercontroller.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -48,8 +49,10 @@ set_target_properties(appMediaPlayer PROPERTIES
     WIN32_EXECUTABLE TRUE
 )
 
+target_include_directories(appMediaPlayer PRIVATE backend)
+
 target_link_libraries(appMediaPlayer
-    PRIVATE Qt6::Quick
+    PRIVATE Qt6::Quick Qt6::Multimedia
 )
 
 install(TARGETS appMediaPlayer

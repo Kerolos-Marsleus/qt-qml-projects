@@ -16,6 +16,10 @@ ApplicationWindow {
     DemoSongs {
         id: songs
     }
+    PlayerController {
+        id: player
+    }
+
     ColumnLayout {
         anchors.fill: parent
         spacing: 0
@@ -95,6 +99,12 @@ ApplicationWindow {
             Layout.fillWidth: true
             Layout.preferredHeight: Theme.playerBarHeight
             color: "gold"
+
+            Button {
+                anchors.centerIn: parent
+                text: player.playing ? "Pause" : "Play"
+                onClicked: player.togglePlay()
+            }
         }
     }
 }
