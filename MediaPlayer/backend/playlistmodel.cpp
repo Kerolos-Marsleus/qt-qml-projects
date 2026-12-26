@@ -108,6 +108,10 @@ int PlaylistModel::totalSeconds() const
     return total;
 }
 
+void PlaylistModel::openFolder(const QUrl &folder)
+{
+    loadFolder(folder.toLocalFile());
+}
 
 void PlaylistModel::loadFolder(const QString &path)
 {

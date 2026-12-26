@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls.Basic
+import QtQuick.Dialogs
 
 ApplicationWindow {
     id: window
@@ -27,8 +28,21 @@ ApplicationWindow {
     PlayerController {
         id: player
         source: window.currentSong?.file ?? ""
+        onFinished: {
+            if (shelf.currentIndex < shelf.count - 1) {
+                shelf.incrementCurrentIndex();
+                player.play();
+            }
+        }
     }
-
+    FolderDialog {
+        id: folderDialog
+        title: qsTr("Choose a music folder")
+        onAccepted: {
+            songs.openFolder(selectedFolder);
+            shelf.currentIndex = 0;
+        }
+    }
     ColumnLayout {
         anchors.fill: parent
         spacing: 0
@@ -52,6 +66,7 @@ ApplicationWindow {
 
             IconButton {
                 iconName: "folder"
+                onClicked: folderDialog.open()
             }
             IconButton {
                 iconName: "search"

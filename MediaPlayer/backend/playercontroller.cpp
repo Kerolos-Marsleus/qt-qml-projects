@@ -23,6 +23,11 @@ PlayerController::PlayerController(QObject *parent)
             this, &PlayerController::mutedChanged);
     connect(&m_player, &QMediaPlayer::sourceChanged,
             this, &PlayerController::sourceChanged);
+    connect(&m_player, &QMediaPlayer::mediaStatusChanged, this,
+            [this](QMediaPlayer::MediaStatus status) {
+                if (status == QMediaPlayer::EndOfMedia)
+                    emit finished();
+            }, Qt::QueuedConnection);
 }
 
 bool PlayerController::isPlaying() const
@@ -80,4 +85,10 @@ void PlayerController::setSource(const QUrl &source)
     m_player.setSource(source);
     if(wasPlaying)
         m_player.play();
+}
+
+
+void PlayerController::play()
+{
+    m_player.play();
 }

@@ -31,6 +31,7 @@ public:
     QUrl source() const;
     void setSource(const QUrl &source);
     Q_INVOKABLE void togglePlay();
+    Q_INVOKABLE void play();
 
 signals:
     void playingChanged();
@@ -39,6 +40,7 @@ signals:
     void volumeChanged();
     void mutedChanged();
     void sourceChanged();
+    void finished();
 
 private:
     QAudioOutput m_output;

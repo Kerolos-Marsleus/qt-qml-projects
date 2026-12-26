@@ -42,6 +42,7 @@ public:
     QHash<int, QByteArray> roleNames() const override;
 
     int totalSeconds() const;
+    Q_INVOKABLE void openFolder(const QUrl &folder);
 
 signals:
     void totalSecondsChanged();
