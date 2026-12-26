@@ -13,7 +13,7 @@ ApplicationWindow {
     title: qsTr("Media Player")
 
     color: Theme.background
-    readonly property var currentSong: songs.get(shelf.currentIndex)
+    readonly property var currentSong: shelf.currentItem
 
     function formatTime(ms) {
         const seconds = Math.floor(ms / 1000);
@@ -26,7 +26,7 @@ ApplicationWindow {
     }
     PlayerController {
         id: player
-        source: window.currentSong.file
+        source: window.currentSong?.file ?? ""
     }
 
     ColumnLayout {
@@ -63,7 +63,7 @@ ApplicationWindow {
 
         ListView {
             id: shelf
-            readonly property real pixelsPerSecond: Math.min(0.5, (shelf.width - shelf.height) / Math.max(1, songs.totalSeconds))
+            readonly property real pixelsPerSecond: Math.min(0.8, (shelf.width - shelf.height) / Math.max(1, songs.totalSeconds))
             Layout.fillWidth: true
             Layout.fillHeight: true
             orientation: ListView.Horizontal
@@ -74,10 +74,12 @@ ApplicationWindow {
                 id: spine
                 required property int index
                 required property string title
+                required property string artist
                 required property int seconds
                 required property color spineColor
                 required property color titleColor
                 required property url cover
+                required property url file
 
                 readonly property bool isOpen: ListView.isCurrentItem
                 readonly property real spineWidth: Math.max(Theme.touch, seconds * shelf.pixelsPerSecond)
@@ -156,7 +158,7 @@ ApplicationWindow {
 
                 Text {
                     Layout.fillWidth: true
-                    text: window.currentSong.title
+                    text: window.currentSong?.title ?? ""
                     elide: Text.ElideRight
                     color: Theme.text
                     font.family: Theme.fontDisplay
@@ -165,7 +167,7 @@ ApplicationWindow {
                 }
                 Text {
                     Layout.fillWidth: true
-                    text: window.currentSong.artist
+                    text: window.currentSong?.artist ?? ""
                     elide: Text.ElideRight
                     color: Theme.textMuted
                     font.family: Theme.fontFamily

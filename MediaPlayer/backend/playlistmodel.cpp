@@ -2,6 +2,10 @@
 #include <QDir>
 #include <QStandardPaths>
 #include <array>
+#include <QCryptographicHash>
+#include <QImage>
+#include <QMediaMetaData>
+#include <QRegularExpression>
 
 
 namespace {
@@ -24,7 +28,30 @@ constexpr std::array<Look, 8> looks{{
     {"#FF9A80", "#5A1F1A", "last-bus-home"},
     }};
 
-constexpr int unknownLength = 240;
+constexpr int defaultSeconds = 240;
+
+QString titleFromFileName(QString name)
+{
+    static const QRegularExpression idAtEnd("[-_]\\d{5,}$");
+    static const QRegularExpression separators("[-_]+");
+    name.remove(idAtEnd).replace(separators, " ");
+    name = name.trimmed();
+    if (!name.isEmpty())
+        name[0] = name[0].toUpper();
+    return name;
+}
+
+// where to save the cover and what to name it
+QUrl saveCover(const QImage &image, const QUrl &song)
+{
+    const QString folder = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/covers";
+    const QByteArray name = QCryptographicHash::hash(song.toEncoded(), QCryptographicHash::Sha1).toHex();
+    const QString path = folder + "/" + name + ".png";
+
+    if (!QDir().mkpath(folder) || !image.save(path))
+        return {};
+    return QUrl::fromLocalFile(path);
+}
 
 } // namespace
 
@@ -32,6 +59,8 @@ constexpr int unknownLength = 240;
 PlaylistModel::PlaylistModel(QObject *parent)
     :QAbstractListModel{parent}
 {
+    connect(&m_reader, &QMediaPlayer::mediaStatusChanged,
+            this, &PlaylistModel::onReaderStatusChanged);
     loadFolder(QStandardPaths::writableLocation(QStandardPaths::MusicLocation));
 }
 
@@ -79,15 +108,6 @@ int PlaylistModel::totalSeconds() const
     return total;
 }
 
-QVariantMap PlaylistModel::get(int row) const
-{
-    const Song song = m_songs.value(row);
-    return {
-        {"title", song.title},
-        {"artist", song.artist},
-        {"file", song.file},
-        };
-}
 
 void PlaylistModel::loadFolder(const QString &path)
 {
@@ -100,9 +120,9 @@ void PlaylistModel::loadFolder(const QString &path)
         const Look &look = looks[m_songs.size() % looks.size()];
 
         Song song;
-        song.title = file.completeBaseName();
+        song.title = titleFromFileName(file.completeBaseName());
         song.artist = tr("Unknown artist");
-        song.seconds = unknownLength;
+        song.seconds = defaultSeconds;
         song.spineColor = QColor(look.spine);
         song.titleColor = QColor(look.title);
         song.cover = QUrl(QStringLiteral("qrc:/qt/qml/MediaPlayer/covers/%1.png").arg(look.cover));
@@ -111,26 +131,68 @@ void PlaylistModel::loadFolder(const QString &path)
     }
     endResetModel();
     emit totalSecondsChanged();
+    m_readerRow = -1;
+    readNextFile();
 }
 
+void PlaylistModel::readNextFile()
+{
+    /* open the next song or stop */
+    ++m_readerRow;
+    if(m_readerRow < m_songs.size()){
+        m_reader.setSource(m_songs.at(m_readerRow).file);
+    }else{
+        m_reader.setSource(QUrl());
+    }
+}
 
+void PlaylistModel::onReaderStatusChanged(QMediaPlayer::MediaStatus status)
+{
+    /* wait until the file is loaded */
+    if (m_readerRow < 0 || m_readerRow >= m_songs.size())
+        return;
 
+    if(status == QMediaPlayer::LoadedMedia)
+        storeMetaData();
+    else if(status != QMediaPlayer::InvalidMedia)
+        return;
 
+    // call readNextFile a moment later
+    QMetaObject::invokeMethod(this, &PlaylistModel::readNextFile, Qt::QueuedConnection);
+}
 
+// Replaces the temporary values with the real ones, if the file has them
+void PlaylistModel::storeMetaData()
+{
+    Song &song = m_songs[m_readerRow];
+    const QMediaMetaData tags = m_reader.metaData();
 
+    const QString title = tags.stringValue(QMediaMetaData::Title);
+    if (!title.isEmpty())
+        song.title = title;
 
+    QString artist = tags.stringValue(QMediaMetaData::ContributingArtist);
+    if (artist.isEmpty())
+        artist = tags.stringValue(QMediaMetaData::AlbumArtist);
+    if (!artist.isEmpty())
+        song.artist = artist;
 
+    if (m_reader.duration() > 0)
+        song.seconds = qRound(m_reader.duration() / 1000.0);
 
+    QImage picture = tags.value(QMediaMetaData::CoverArtImage).value<QImage>();
+    if (picture.isNull())
+        picture = tags.value(QMediaMetaData::ThumbnailImage).value<QImage>();
+    if (!picture.isNull()) {
+        const QUrl cover = saveCover(picture, song.file);
+        if (!cover.isEmpty())
+            song.cover = cover;
+    }
 
-
-
-
-
-
-
-
-
-
+    const QModelIndex changed = index(m_readerRow);
+    emit dataChanged(changed, changed);
+    emit totalSecondsChanged();
+}
 
 
 

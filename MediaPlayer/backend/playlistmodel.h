@@ -7,6 +7,7 @@
 #include <QUrl>
 #include <QObject>
 #include <QQmlEngine>
+#include <QMediaPlayer>
 
 struct Song{
     QString title;
@@ -41,15 +42,19 @@ public:
     QHash<int, QByteArray> roleNames() const override;
 
     int totalSeconds() const;
-    Q_INVOKABLE QVariantMap get(int row) const;
 
 signals:
     void totalSecondsChanged();
 
 private:
     void loadFolder(const QString &path);
+    void readNextFile();
+    void onReaderStatusChanged(QMediaPlayer::MediaStatus status);
+    void storeMetaData();
 
     QList<Song> m_songs;
+    QMediaPlayer m_reader;
+    int m_readerRow = -1;  /* which song is being read now ? */
 };
 
 #endif // PLAYLISTMODEL_H
