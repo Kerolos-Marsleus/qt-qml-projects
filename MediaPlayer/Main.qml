@@ -21,11 +21,12 @@ ApplicationWindow {
         return Math.floor(seconds / 60) + ":" + rest;
     }
 
-    DemoSongs {
+    PlaylistModel {
         id: songs
     }
     PlayerController {
         id: player
+        source: window.currentSong.file
     }
 
     ColumnLayout {
@@ -62,7 +63,7 @@ ApplicationWindow {
 
         ListView {
             id: shelf
-            readonly property real pixelsPerSecond: (width - height) / songs.totalSeconds
+            readonly property real pixelsPerSecond: Math.min(0.5, (shelf.width - shelf.height) / Math.max(1, songs.totalSeconds))
             Layout.fillWidth: true
             Layout.fillHeight: true
             orientation: ListView.Horizontal
@@ -89,6 +90,8 @@ ApplicationWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     x: (spine.spineWidth - width) / 2
                     text: spine.title
+                    width: Math.min(implicitWidth, spine.height - 2 * Theme.spinePadding)
+                    elide: Text.ElideRight
                     color: spine.titleColor
                     rotation: 90
                     font.family: Theme.fontDisplay
@@ -199,15 +202,52 @@ ApplicationWindow {
                 onClicked: shelf.incrementCurrentIndex()
             }
 
-            Text {
+            RowLayout {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 1
-                horizontalAlignment: Text.AlignRight
-                text: window.formatTime(player.position) + " / " + window.formatTime(player.duration)
-                color: Theme.text
-                font.family: Theme.fontFamily
-                font.weight: Font.DemiBold
-                font.pixelSize: Theme.fontBody
+                spacing: 4
+
+                Text {
+                    Layout.fillWidth: true
+                    horizontalAlignment: Text.AlignRight
+                    text: window.formatTime(player.position) + " / " + window.formatTime(player.duration)
+                    color: Theme.text
+                    font.family: Theme.fontFamily
+                    font.weight: Font.DemiBold
+                    font.pixelSize: Theme.fontBody
+                }
+                IconButton {
+                    iconName: player.muted ? "volume-x" : "volume-2"
+                    onClicked: player.muted = !player.muted
+                }
+
+                Slider {
+                    id: volumeBar
+                    Layout.preferredWidth: 100
+                    Layout.preferredHeight: Theme.touch
+                    padding: 0
+                    value: player.volume
+                    onMoved: player.volume = value
+
+                    handle: Rectangle {
+                        x: volumeBar.visualPosition * (volumeBar.width - width)
+                        y: (volumeBar.height - height) / 2
+                        width: 6
+                        height: 16
+                        color: Theme.text
+                    }
+                    background: Rectangle {
+                        y: (volumeBar.height - height) / 2
+                        width: volumeBar.width
+                        height: 4
+                        color: Theme.line
+                        Rectangle {
+                            width: volumeBar.visualPosition * parent.width
+                            height: parent.height
+                            color: Theme.text
+                        }
+                    }
+                }
             }
         }
     }

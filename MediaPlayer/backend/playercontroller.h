@@ -5,6 +5,7 @@
 #include <QQmlEngine>
 #include <QAudioOutput>
 #include <QMediaPlayer>
+#include <QUrl>
 
 class PlayerController : public QObject
 {
@@ -13,6 +14,9 @@ class PlayerController : public QObject
     Q_PROPERTY(bool playing READ isPlaying NOTIFY playingChanged FINAL)
     Q_PROPERTY(qint64 position READ position WRITE setPosition NOTIFY positionChanged FINAL)
     Q_PROPERTY(qint64 duration READ duration NOTIFY durationChanged FINAL)
+    Q_PROPERTY(float volume READ volume WRITE setVolume NOTIFY volumeChanged FINAL)
+    Q_PROPERTY(bool muted READ isMuted WRITE setMuted NOTIFY mutedChanged FINAL)
+    Q_PROPERTY(QUrl source READ source WRITE setSource NOTIFY sourceChanged FINAL)
 public:
     explicit PlayerController(QObject *parent = nullptr);
 
@@ -20,12 +24,21 @@ public:
     qint64 position() const;
     qint64 duration() const;
     void setPosition(qint64 position);
+    float volume() const;
+    void setVolume(float volume);
+    bool isMuted() const;
+    void setMuted(bool muted);
+    QUrl source() const;
+    void setSource(const QUrl &source);
     Q_INVOKABLE void togglePlay();
 
 signals:
     void playingChanged();
     void positionChanged();
     void durationChanged();
+    void volumeChanged();
+    void mutedChanged();
+    void sourceChanged();
 
 private:
     QAudioOutput m_output;

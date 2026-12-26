@@ -37,6 +37,7 @@ qt_add_qml_module(appMediaPlayer
     RESOURCES
         ${ASSET_FILES}
     SOURCES backend/playercontroller.h backend/playercontroller.cpp
+    backend/playlistmodel.h backend/playlistmodel.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

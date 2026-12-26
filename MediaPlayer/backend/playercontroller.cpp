@@ -15,10 +15,14 @@ PlayerController::PlayerController(QObject *parent)
             this, [](QMediaPlayer::Error, const QString &text) {qWarning() << text;});
     connect(&m_player, &QMediaPlayer::positionChanged,
             this, &PlayerController::positionChanged);
-    connect(&m_player, &QMediaPlayer::durationChanged, this, &PlayerController::durationChanged);
-
-    /* one fixed song untill i create a playlist */
-    m_player.setSource(QUrl::fromLocalFile(QDir::homePath() + "/Music/test.mp3"));
+    connect(&m_player, &QMediaPlayer::durationChanged,
+            this, &PlayerController::durationChanged);
+    connect(&m_output, &QAudioOutput::volumeChanged,
+            this, &PlayerController::volumeChanged);
+    connect(&m_output, &QAudioOutput::mutedChanged,
+            this, &PlayerController::mutedChanged);
+    connect(&m_player, &QMediaPlayer::sourceChanged,
+            this, &PlayerController::sourceChanged);
 }
 
 bool PlayerController::isPlaying() const
@@ -46,5 +50,34 @@ void PlayerController::togglePlay()
     if(m_player.isPlaying())
         m_player.pause();
     else
+        m_player.play();
+}
+
+float PlayerController::volume() const {
+    return m_output.volume();
+}
+void PlayerController::setVolume(float volume) {
+    m_output.setVolume(volume);
+}
+bool PlayerController::isMuted() const {
+    return m_output.isMuted();
+}
+void PlayerController::setMuted(bool muted) {
+    m_output.setMuted(muted);
+}
+
+QUrl PlayerController::source() const
+{
+    return m_player.source();
+}
+
+void PlayerController::setSource(const QUrl &source)
+{
+    if(m_player.source() == source)
+        return;
+
+    const bool wasPlaying = m_player.isPlaying();
+    m_player.setSource(source);
+    if(wasPlaying)
         m_player.play();
 }
