@@ -5,12 +5,22 @@ Rectangle {
     property url iconSource
     property int size: 56
     property int iconSize: Math.round(size * 0.5)
+    property bool filled: false
     signal clicked
 
-    width: size
-    height: size
+    implicitWidth: size
+    implicitHeight: size
     radius: size / 2
-    color: tap.pressed ? Theme.colorDivider : "transparent"
+    color: {
+        if (tap.pressed) {
+            return Theme.colorDivider;
+        } else if (filled) {
+            return Theme.colorSurface;
+        } else {
+            return "transparent";
+        }
+    }
+
     border.color: Theme.colorDivider
     border.width: 1
 

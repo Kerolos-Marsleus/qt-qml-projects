@@ -31,9 +31,7 @@ Window {
         spacing: Theme.spacing
 
         // map
-        Card {
-            title: qsTr("Map")
-            iconSource: "icons/map-pin.svg"
+        MapCard {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.preferredWidth: 2
@@ -49,9 +47,7 @@ Window {
         }
 
         // HVAC
-        Card {
-            title: qsTr("HVAC")
-            iconSource: "icons/snowflake.svg"
+        HvacCard {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.preferredWidth: 1

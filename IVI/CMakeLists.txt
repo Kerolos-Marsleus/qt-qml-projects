@@ -7,8 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set_source_files_properties(Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
-
+find_package(Qt6 REQUIRED COMPONENTS Quick Location Positioning)
 qt_standard_project_setup(REQUIRES 6.10)
 
 # Content of downloaded design from Figma to Qt or similar
@@ -29,6 +28,10 @@ qt_add_qml_module(appIVI
         Card.qml
         MediaCard.qml
         IconButton.qml
+        HvacCard.qml
+        ToggleButton.qml
+        ThermostatDial.qml
+        MapCard.qml
     RESOURCES
         icons/bluetooth.svg     icons/wifi.svg          icons/volume-2.svg
         icons/user.svg          icons/chevron-down.svg  icons/chevron-right.svg
@@ -41,6 +44,8 @@ qt_add_qml_module(appIVI
         icons/house-active.svg  icons/navigation-active.svg  icons/music-active.svg
         icons/phone-active.svg  icons/settings-active.svg
         icons/play-active.svg   icons/pause-active.svg
+        icons/fan.svg           icons/refresh-cw.svg
+        icons/car-front.svg     icons/locate-fixed.svg
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -55,9 +60,8 @@ set_target_properties(appIVI PROPERTIES
 )
 
 target_link_libraries(appIVI
-    PRIVATE Qt6::Quick
+    PRIVATE Qt6::Quick Qt6::Location Qt6::Positioning
 )
-
 install(TARGETS appIVI
     BUNDLE DESTINATION .
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
