@@ -8,10 +8,7 @@ Window {
     visible: true
     title: qsTr("Sunset HMI")
 
-    // ── Sunset drive theme ─────────────────────
-
     color: Theme.colorBackground
-    // top paaarrr
 
     TopBar {
         id: topBar
